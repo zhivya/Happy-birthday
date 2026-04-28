@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday!</title>
+    
+    <!-- Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1E88E5, #64B5F6);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            color: white;
+            padding: 20px;
+        }
+
+        /* LAYAR PERTANYAAN */
+        #screen1 {
+            text-align: center;
+            transition: all 0.5s ease;
+        }
+
+        h1 {
+            font-size: 28px;
+            margin-bottom: 50px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            position: relative;
+        }
+
+        /* STYLE TOMBOL */
+        #btnYes {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 25px; /* KECIL */
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        #btnNo {
+            background-color: #f44336;
+            color: white;
+            border: none;
+            padding: 25px 50px; /* GEDE */
+            font-size: 32px;
+            font-weight: bold;
+            border-radius: 20px;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        #btnYes:hover {
+            transform: scale(1.1);
+        }
+
+        /* LAYAR UCAPAN (AWALNYA HILANG) */
+        #screen2 {
+            display: none;
+            text-align: center;
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hbd-title {
+            font-size: 50px;
+            font-weight: 800;
+            margin-bottom: 30px;
+            text-shadow: 0 0 20px rgba(255,255,255,0.7);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-20px);}
+            60% {transform: translateY(-10px);}
+        }
+
+        .message {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 25px;
+            border-radius: 20px;
+            max-width: 600px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .message p {
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .music-note {
+            font-size: 30px;
+            margin-top: 20px;
+            animation: rotate 5s linear infinite;
+            display: inline-block;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- LAYAR 1: PERTANYAAN -->
+    <div id="screen1">
+        <h1>Apakah kamu ulang tahun hari ini? 🎉</h1>
+        <div class="buttons">
+            <button id="btnYes">YES</button>
+            <button id="btnNo">NO</button>
+        </div>
+    </div>
+
+    <!-- LAYAR 2: UCAPAN -->
+    <div id="screen2">
+        <div class="hbd-title">HAPPY BIRTHDAY! 🎂🎈</div>
+        
+        <div class="message">
+            <p>
+                Selamat bertambah usia ya! 🥳<br>
+                Semoga panjang umur, sehat selalu, dan segala impian serta cita-citamu bisa tercapai.
+            </p>
+            <p>
+                Tetap semangat dalam belajar dan menjalani hidup. Jangan pernah menyerah meskipun ada rintangan, karena kamu pasti bisa! Teruslah menjadi anak yang pintar, berbakti, dan membanggakan Ayah serta keluarga. ✨💪
+            </p>
+            <p>
+                Sukses selalu untukmu! 🚀❤️
+            </p>
+        </div>
+
+        <div class="music-note">🎵 🎶 🎵</div>
+    </div>
+
+    <!-- ELEMEN AUDIO LAGU -->
+    <audio id="bgMusic" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    
+
+    <script>
+        const btnYes = document.getElementById('btnYes');
+        const btnNo = document.getElementById('btnNo');
+        const screen1 = document.getElementById('screen1');
+        const screen2 = document.getElementById('screen2');
+        const music = document.getElementById('bgMusic');
+
+        // Efek tombol NO lari kalau didekati
+        btnNo.addEventListener('mouseover', function() {
+            const x = Math.random() * (window.innerWidth - 200);
+            const y = Math.random() * (window.innerHeight - 100);
+            this.style.position = 'absolute';
+            this.style.left = x + 'px';
+            this.style.top = y + 'px';
+        });
+
+        // Kalau tombol YES diklik
+        btnYes.addEventListener('click', function() {
+            // 1. Pindah ke ATAS
+            this.style.position = 'absolute';
+            this.style.top = '20px';
+            this.style.left = '50%';
+            this.style.transform = 'translateX(-50%)';
+            this.style.zIndex = '10';
+
+            // 2. Putar Lagu
+            music.play();
+
+            // 3. Ganti Layar
+            setTimeout(() => {
+                screen1.style.display = 'none';
+                screen2.style.display = 'block';
+            }, 500);
+        });
+    </script>
+
+</body>
+</html>
